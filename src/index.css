@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rose-primary: #d6336c;
+  --color-rose-secondary: #ff4081;
+  --color-rose-accent: #ffb6c1;
+  --color-rose-blush: #fff5f8;
+  --color-rose-cream: #fff9fb;
+  --color-rose-lavender: #e8d5f2;
+  --color-rose-gold: #e8b4b8;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --radius-glass: 24px;
+  --shadow-glass: 0 8px 32px rgba(214, 51, 108, 0.08);
+  --shadow-glass-lg: 0 16px 48px rgba(214, 51, 108, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-rose-blush);
+  color: #4a3040;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  min-height: 100dvh;
+  min-width: 0;
+}
+
+body.dark {
+  background: linear-gradient(135deg, #2a1520 0%, #1a0f14 100%);
+  color: #fce4ec;
+}
+
+.gradient-primary {
+  background: linear-gradient(135deg, #d6336c, #ff4081);
+}
+
+.gradient-soft {
+  background: linear-gradient(135deg, #ff4081, #ffb6c1);
+}
+
+.gradient-blush {
+  background: linear-gradient(135deg, #fff5f8, #ffb6c1);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 182, 193, 0.4);
+  box-shadow: var(--shadow-glass);
+}
+
+.dark .glass {
+  background: rgba(60, 30, 45, 0.55);
+  border-color: rgba(214, 51, 108, 0.25);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 182, 193, 0.5);
+  box-shadow: var(--shadow-glass-lg);
+}
+
+.dark .glass-strong {
+  background: rgba(50, 25, 38, 0.7);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #ffb6c1, #ff4081);
+  border-radius: 999px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(214, 51, 108, 0.35);
+}
+
+/* Touch-friendly controls on phones */
+@media (max-width: 1023px) {
+  input[type='text'],
+  input[type='search'],
+  input[type='password'],
+  input[type='number'],
+  input[type='date'],
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+.chart-box {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent long words from breaking layout */
+.break-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Stacked inputs on narrow phones */
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .form-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+.form-row > input,
+.form-row > select,
+.form-row > textarea {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .form-row > input,
+  .form-row > select,
+  .form-row > textarea {
+    flex: 1 1 auto;
+    min-width: 8rem;
+  }
+}
